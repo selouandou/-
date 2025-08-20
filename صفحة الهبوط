@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة هبوط تفاعلية نهائية</title>
+<style>
+  body {
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+    overflow-x:hidden;
+    min-height:100vh;
+    background-size:cover;
+    background-position:center;
+    transition: background-image 1s ease-in-out;
+  }
+
+  header {
+    padding:80px 20px 20px 20px;
+  }
+
+  header h1 { font-size:3em; margin-bottom:20px; }
+  header p { font-size:1.5em; margin:0; }
+  .highlight { color:#FFD700; font-weight:bold; }
+
+  main { padding:20px; }
+  .cta-button {
+    background-color:#25D366;
+    color:white;
+    padding:20px 40px;
+    font-size:1.5em;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    text-decoration:none;
+    margin-top:20px;
+    display:inline-block;
+    transition:0.3s;
+  }
+  .cta-button:hover { background-color:#1ebe57; transform:scale(1.05); }
+
+  .whatsapp-float, .instagram-float, .messenger-float {
+    position:fixed;
+    bottom:20px;
+    width:70px;
+    height:70px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+    border-radius:50%;
+    box-shadow:0 4px 8px rgba(0,0,0,0.4);
+    animation:pulse 1.5s infinite;
+    z-index:1000;
+    text-decoration:none;
+  }
+
+  .whatsapp-float { background-color:#25D366; right:20px; }
+  .instagram-float { background-color:#C13584; right:100px; }
+  .messenger-float { background-color:#0084FF; right:180px; }
+
+  @keyframes pulse { 0%{transform:scale(1);} 50%{transform:scale(1.15);} 100%{transform:scale(1);} }
+
+  .dynamic-text {
+    font-size:2em;
+    margin-top:20px;
+    min-height:50px;
+    transition:opacity 0.5s;
+  }
+
+  .products {
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:40px;
+  }
+  .product {
+    width:200px;
+    height:200px;
+    margin:10px;
+    background-size:cover;
+    background-position:center;
+    border-radius:15px;
+    transition: transform 0.5s;
+  }
+  .product:hover { transform: scale(1.1); }
+
+  .counter {
+    font-size:2em;
+    margin-top:40px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>مرحباً بك في عالمنا المميز</h1>
+  <p>احصل على <span class="highlight">أفضل المنتجات والخدمات</span> بسهولة وسرعة</p>
+</header>
+
+<main>
+  <div class="dynamic-text" id="dynamic-text"></div>
+  <a class="cta-button" href="https://wa.me/212600846708?text=مرحباً، أريد الاستفسار عن المنتج" target="_blank">تواصل معنا على واتساب</a>
+
+  <div class="products">
+    <div class="product" style="background-image:url('https://images.unsplash.com/photo-1606813909125-42a4a5ff0f45?auto=format&fit=crop&w=500&q=80');"></div>
+    <div class="product" style="background-image:url('https://images.unsplash.com/photo-1602524817433-73f3cfdc7f35?auto=format&fit=crop&w=500&q=80');"></div>
+    <div class="product" style="background-image:url('https://images.unsplash.com/photo-1602524817433-54f3cfdc7f35?auto=format&fit=crop&w=500&q=80');"></div>
+  </div>
+
+  <div class="counter">
+    <span id="counter-value">0</span> عميل سعيد
+  </div>
+</main>
+
+<a href="https://wa.me/212600846708?text=مرحباً، أريد الاستفسار عن المنتج" target="_blank" class="whatsapp-float">📱</a>
+<a href="https://www.instagram.com/" target="_blank" class="instagram-float">📸</a>
+<a href="https://m.me/" target="_blank" class="messenger-float">💬</a>
+
+<script>
+  const backgrounds = [
+    'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1470&q=80',
+    'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80'
+  ];
+  let bgIndex = 0;
+  setInterval(() => {
+    bgIndex = (bgIndex + 1) % backgrounds.length;
+    document.body.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${backgrounds[bgIndex]})`;
+  }, 5000);
+
+  const messages = [
+    "احصل على منتجاتك بسهولة وسرعة",
+    "خدمة عملاء مميزة لدعمك دائمًا",
+    "عروض حصرية بانتظارك اليوم"
+  ];
+  let msgIndex = 0;
+  const dynamicText = document.getElementById('dynamic-text');
+  function changeText() {
+    dynamicText.style.opacity = 0;
+    setTimeout(() => {
+      dynamicText.textContent = messages[msgIndex];
+      dynamicText.style.opacity = 1;
+      msgIndex = (msgIndex + 1) % messages.length;
+    }, 500);
+  }
+  changeText();
+  setInterval(changeText, 4000);
+
+  let count = 0;
+  const counterValue = document.getElementById('counter-value');
+  function incrementCounter() {
+    if(count < 1200) {
+      count += Math.floor(Math.random()*5 + 1);
+      counterValue.textContent = count;
+      setTimeout(incrementCounter, 200);
+    }
+  }
+  incrementCounter();
+
+  const products = document.querySelectorAll('.product');
+  window.addEventListener('scroll', () => {
+    products.forEach(p => {
+      const rect = p.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50){ p.style.transform = 'scale(1.1)'; }
+      else { p.style.transform = 'scale(1)'; }
+    });
+  });
+</script>
+
+</body>
+</html>
